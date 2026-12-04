@@ -1,0 +1,11 @@
+{
+  "as_of": "2026-03-16",
+  "description": "Illustrative annual zero curve for the sample book. Not a live FBIL fix.",
+  "pillars": [
+    {"date": "2026-06-16", "zero_rate": "0.0635"},
+    {"date": "2027-03-16", "zero_rate": "0.0660"},
+    {"date": "2029-03-16", "zero_rate": "0.0685"},
+    {"date": "2032-03-16", "zero_rate": "0.0705"},
+    {"date": "2036-03-16", "zero_rate": "0.0720"}
+  ]
+}

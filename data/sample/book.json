@@ -1,0 +1,61 @@
+{
+  "settlement": "2026-03-16",
+  "notional": "1000000",
+  "curve": "curve.json",
+  "calendar": "mumbai_holidays.json",
+  "bonds": [
+    {
+      "instrument_id": "NCD-726-2029",
+      "face": "100",
+      "coupon_rate": "0.0726",
+      "frequency": 2,
+      "day_count": "ACT/ACT ICMA",
+      "business_day": "modified_following",
+      "calendar": "mumbai",
+      "dated": "2024-05-01",
+      "maturity": "2029-05-01",
+      "yield_convention": "compound",
+      "z_spread": "0.0085"
+    },
+    {
+      "instrument_id": "GSEC-718-2032",
+      "face": "100",
+      "coupon_rate": "0.0718",
+      "frequency": 2,
+      "day_count": "30E/360 FIMMDA",
+      "business_day": "modified_following",
+      "calendar": "mumbai",
+      "dated": "2024-01-15",
+      "maturity": "2032-01-15",
+      "yield_convention": "compound",
+      "z_spread": "0"
+    },
+    {
+      "instrument_id": "NCD-STUB-2029",
+      "face": "100",
+      "coupon_rate": "0.0800",
+      "frequency": 2,
+      "day_count": "ACT/ACT ICMA",
+      "business_day": "unadjusted",
+      "calendar": "none",
+      "dated": "2026-01-20",
+      "first_coupon": "2026-07-15",
+      "maturity": "2029-07-15",
+      "yield_convention": "compound",
+      "z_spread": "0.0120"
+    },
+    {
+      "instrument_id": "TBILL-91D",
+      "face": "100",
+      "coupon_rate": "0",
+      "frequency": 1,
+      "day_count": "ACT/365F",
+      "business_day": "unadjusted",
+      "calendar": "none",
+      "dated": "2026-03-16",
+      "maturity": "2026-06-15",
+      "yield_convention": "money_market",
+      "z_spread": "0"
+    }
+  ]
+}
