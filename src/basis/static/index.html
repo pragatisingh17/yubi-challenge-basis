@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basis desk</title>
+<style>
+  :root {
+    --paper: #f3ecdf;
+    --ink: #1c1915;
+    --muted: #6d6458;
+    --line: #d9cdb8;
+    --teal: #0e5b4a;
+    --teal-ink: #f4fbf8;
+    --ticket: #fffaf2;
+    --warn: #8c2f22;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.45 "Segoe UI", Candara, sans-serif;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 22px 28px 8px;
+  }
+  h1 { font: 600 28px/1 "Palatino Linotype", Palatino, Georgia, serif; margin: 0; letter-spacing: 0.04em; }
+  header p { margin: 0; color: var(--muted); }
+  main { padding: 8px 28px 40px; max-width: 1180px; }
+  .book { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 18px; }
+  .book button, .actions button {
+    border: 1px solid var(--ink);
+    background: transparent;
+    color: var(--ink);
+    padding: 8px 12px;
+    font: inherit;
+    cursor: pointer;
+  }
+  .book button.on, .actions button.primary { background: var(--teal); color: var(--teal-ink); border-color: var(--teal); }
+  .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; }
+  form, .ticket {
+    background: var(--ticket);
+    border: 1px solid var(--line);
+    padding: 16px;
+  }
+  h2 { font: 600 16px/1 "Palatino Linotype", Palatino, Georgia, serif; margin: 0 0 12px; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+  label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+  input, select {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font: 15px/1.3 "Cascadia Mono", Consolas, monospace;
+    padding: 7px 8px;
+  }
+  .wide { grid-column: 1 / -1; }
+  .check { flex-direction: row; align-items: center; text-transform: none; letter-spacing: 0; font-size: 14px; color: var(--ink); }
+  .actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+  .figures { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+  .figures b { display: block; font: 20px/1.2 "Cascadia Mono", Consolas, monospace; font-weight: 600; }
+  .figures span { color: var(--muted); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .consideration { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .consideration b { font: 28px/1.1 "Palatino Linotype", Palatino, Georgia, serif; }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; font: 13px/1.4 "Cascadia Mono", Consolas, monospace; }
+  th { text-align: left; font-weight: 600; color: var(--muted); font-size: 11px; letter-spacing: 0.04em; }
+  th, td { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  .err { color: var(--warn); min-height: 1.2em; margin: 8px 0 0; }
+  @media (max-width: 860px) {
+    .grid, .fields, .figures { grid-template-columns: 1fr; }
+    header, main { padding-left: 16px; padding-right: 16px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Basis</h1>
+  <p id="meta">Mumbai settlement desk</p>
+</header>
+<main>
+  <div class="book" id="book"></div>
+  <div class="grid">
+    <form id="sheet">
+      <h2>Term sheet</h2>
+      <div class="fields">
+        <label>Instrument<input name="instrument_id" required></label>
+        <label>Coupon %<input name="coupon_pct" inputmode="decimal" required></label>
+        <label>Frequency
+          <select name="frequency"><option>1</option><option>2</option><option>4</option><option>12</option></select>
+        </label>
+        <label>Day count
+          <select name="day_count">
+            <option>ACT/ACT ICMA</option>
+            <option>ACT/365F</option>
+            <option>ACT/360</option>
+            <option>30/360 US</option>
+            <option>30E/360</option>
+            <option>30E/360 FIMMDA</option>
+          </select>
+        </label>
+        <label>Business day
+          <select name="business_day">
+            <option value="modified_following">Modified following</option>
+            <option value="following">Following</option>
+            <option value="preceding">Preceding</option>
+            <option value="unadjusted">Unadjusted</option>
+          </select>
+        </label>
+        <label>Calendar
+          <select name="calendar"><option value="mumbai">Mumbai</option><option value="none">None</option></select>
+        </label>
+        <label>Dated<input name="dated" type="date" required></label>
+        <label>Maturity<input name="maturity" type="date" required></label>
+        <label>First coupon<input name="first_coupon" type="date"></label>
+        <label>Settlement<input name="settlement" type="date" required></label>
+        <label>Yield convention
+          <select name="yield_convention"><option value="compound">Compound</option><option value="money_market">Money market</option></select>
+        </label>
+        <label>Z-spread bps<input name="z_bps" inputmode="decimal" value="0"></label>
+        <label>Notional INR<input name="notional" inputmode="decimal" required></label>
+        <label>Yield %<input name="yield_pct" inputmode="decimal" placeholder="used when curve is off"></label>
+        <label class="check wide"><input name="use_curve" type="checkbox" checked> Mark from the sample curve</label>
+      </div>
+      <div class="actions"><button class="primary" type="submit">Price</button></div>
+      <p class="err" id="err"></p>
+    </form>
+    <section class="ticket">
+      <h2 id="ticket-title">Price</h2>
+      <div class="figures" id="figures"></div>
+      <div class="consideration" id="pay"></div>
+      <table>
+        <thead><tr><th>Pay</th><th>Amount</th><th>DF</th><th>PV</th></tr></thead>
+        <tbody id="flows"></tbody>
+      </table>
+    </section>
+  </div>
+</main>
+<script>
+const form = document.getElementById("sheet");
+const book = document.getElementById("book");
+let bonds = [];
+
+function pct(rate) { return (Number(rate) * 100).toFixed(4).replace(/0+$/, "").replace(/\.$/, ""); }
+function money(n) {
+  const v = Number(n);
+  return v.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function fill(sheet, settlement, notional) {
+  const set = (name, value) => { form.elements[name].value = value ?? ""; };
+  set("instrument_id", sheet.instrument_id);
+  set("coupon_pct", pct(sheet.coupon_rate));
+  set("frequency", sheet.frequency);
+  set("day_count", sheet.day_count);
+  set("business_day", sheet.business_day);
+  set("calendar", sheet.calendar);
+  set("dated", sheet.dated);
+  set("maturity", sheet.maturity);
+  set("first_coupon", sheet.first_coupon || "");
+  set("settlement", settlement);
+  set("yield_convention", sheet.yield_convention);
+  set("z_bps", (Number(sheet.z_spread) * 10000).toFixed(2));
+  set("notional", notional);
+}
+
+function sheetFromForm() {
+  const g = (name) => form.elements[name].value;
+  const sheet = {
+    instrument_id: g("instrument_id"),
+    face: "100",
+    coupon_rate: String(Number(g("coupon_pct")) / 100),
+    frequency: Number(g("frequency")),
+    day_count: g("day_count"),
+    business_day: g("business_day"),
+    calendar: g("calendar"),
+    dated: g("dated"),
+    maturity: g("maturity"),
+    yield_convention: g("yield_convention"),
+    z_spread: String(Number(g("z_bps") || "0") / 10000)
+  };
+  if (g("first_coupon")) sheet.first_coupon = g("first_coupon");
+  return {
+    sheet,
+    settlement: g("settlement"),
+    notional: g("notional"),
+    use_curve: form.elements.use_curve.checked,
+    yield: g("yield_pct") === "" ? null : String(Number(g("yield_pct")) / 100)
+  };
+}
+
+function show(q) {
+  document.getElementById("err").textContent = "";
+  document.getElementById("ticket-title").textContent = q.instrument_id + " · " + q.marked_from;
+  const rows = [
+    ["Dirty / 100", Number(q.dirty_per_100).toFixed(6)],
+    ["Clean / 100", Number(q.clean_per_100).toFixed(6)],
+    ["Accrued / 100", Number(q.accrued_per_100).toFixed(6)],
+    ["YTM", (Number(q.ytm) * 100).toFixed(4) + "%"],
+    ["Mod. duration", Number(q.modified_duration).toFixed(4)],
+    ["Macaulay", Number(q.macaulay_duration).toFixed(4)],
+    ["Convexity", Number(q.convexity).toFixed(4)],
+    ["DV01 / 100", Number(q.dv01_per_100).toFixed(5)],
+    ["Elasticity", Number(q.elasticity).toFixed(4)]
+  ];
+  document.getElementById("figures").innerHTML = rows.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join("");
+  document.getElementById("pay").innerHTML = `<span>Consideration on INR ${money(q.notional_inr)}</span><b>INR ${money(q.consideration_inr)}</b>`;
+  document.getElementById("flows").innerHTML = q.cashflows.map(cf =>
+    `<tr><td>${cf.payment_date}</td><td>${Number(cf.amount).toFixed(4)}</td><td>${Number(cf.discount_factor).toFixed(6)}</td><td>${Number(cf.present_value).toFixed(4)}</td></tr>`
+  ).join("");
+}
+
+async function price(mark) {
+  document.querySelectorAll(".book button").forEach(btn => btn.classList.toggle("on", btn.dataset.id === mark));
+  const res = await fetch("/api/price", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(sheetFromForm())
+  });
+  const body = await res.json();
+  if (!res.ok) {
+    document.getElementById("err").textContent = body.error || "Price failed";
+    return;
+  }
+  show(body);
+}
+
+form.addEventListener("submit", (event) => { event.preventDefault(); price(""); });
+
+fetch("/api/sample").then(r => r.json()).then(sample => {
+  document.getElementById("meta").textContent = "Curve as of " + sample.curve_as_of + " · not a live FBIL fix";
+  bonds = sample.bonds;
+  book.innerHTML = bonds.map(b => `<button type="button" data-id="${b.instrument_id}">${b.instrument_id}</button>`).join("");
+  book.addEventListener("click", (event) => {
+    const id = event.target.dataset.id;
+    if (!id) return;
+    fill(bonds.find(b => b.instrument_id === id), sample.settlement, sample.notional);
+    price(id);
+  });
+  fill(bonds[0], sample.settlement, sample.notional);
+  price(bonds[0].instrument_id);
+});
+</script>
+</body>
+</html>

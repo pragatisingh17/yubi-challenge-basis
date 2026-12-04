@@ -15,7 +15,7 @@ A user drops term sheets, the Mumbai holiday calendar, and a zero curve into dat
 
 ## 3. User Interface Design
 
-There is no graphical interface. The contract is the JSON sample book and `out/risk_report.json`. The command prints dirty price, accrued interest, YTM, DV01, and the rupee consideration for each instrument.
+`make run` prints the sample book, then opens a desk on port 8080. The page shows dirty and clean price, accrued interest, YTM, duration, DV01, elasticity, and each cashflow.
 
 ## 4. System Architecture & Technical Approach
 

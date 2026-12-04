@@ -25,7 +25,7 @@ Graded command:
 make run
 ```
 
-That builds the Python 3.12 image, prices `data/sample`, and writes `out/risk_report.json`. It finishes well inside 3 minutes.
+That builds the Python 3.12 image, prices `data/sample`, and prints the risk report. The pricing container exits well inside 3 minutes. The same command then starts the desk at http://localhost:8080. Stop the desk with `docker rm -f basis-ui`.
 
 Local equivalent, from this directory:
 
