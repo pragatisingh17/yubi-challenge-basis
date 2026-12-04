@@ -1,7 +1,7 @@
 # Problem 1 — High-Precision Bond Pricing Engine
 
 Candidate Name: Pragati Singh
-Institution & Roll Identifier: [College Name | Roll Number]
+Institution & Roll Identifier: VIT Bhopal University | 23BAI11161
 GitHub Repository Link: https://github.com/pragatisingh17/yubi-challenge-basis
 Target Commit Hash: the commit that contains this file, reported to the coordinator
 
