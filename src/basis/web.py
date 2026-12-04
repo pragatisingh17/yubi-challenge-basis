@@ -110,7 +110,7 @@ def main() -> None:
     page_path = Path(__file__).resolve().parent / "static" / "index.html"
     page = page_path.read_bytes()
     desk = Desk()
-    port = int(os.environ.get("BASIS_PORT", "8080"))
+    port = int(os.environ.get("PORT") or os.environ.get("BASIS_PORT", "8080"))
     server = ThreadingHTTPServer(("0.0.0.0", port), build_handler(desk, page))
     print(f"Basis desk http://127.0.0.1:{port}", flush=True)
     server.serve_forever()

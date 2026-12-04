@@ -27,6 +27,16 @@ make run
 
 That builds the Python 3.12 image, prices `data/sample`, and prints the risk report. The pricing container exits well inside 3 minutes. The same command then starts the desk at http://localhost:8080. Stop the desk with `docker rm -f basis-ui`.
 
+## Host the desk
+
+Render runs the same image and starts `python -m basis.web`. The image command used by `make run` is unchanged.
+
+1. Sign in at https://render.com and connect the GitHub account `pragatisingh17`.
+2. New → Blueprint, and select `pragatisingh17/yubi-challenge-basis`.
+3. Apply `render.yaml`. Render builds the Dockerfile and opens a public URL.
+
+The free service sleeps when idle. The first open after that takes about a minute.
+
 Local equivalent, from this directory:
 
 ```
